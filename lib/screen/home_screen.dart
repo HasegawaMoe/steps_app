@@ -79,41 +79,43 @@ class HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ListenableBuilder(
-              listenable: stepController,
-              builder: (BuildContext context, Widget? child) {
-                return Column(
-                  children: [
-                    CircularPercentIndicator(
-                      radius: 150.0,
-                      lineWidth: 15.0,
-                      percent: getPercent(),
-                      center: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text('端末起動後の歩数'),
-                          Text(
-                            '${stepController.steps}',
-                            style: TextStyle(
-                              fontSize: 60,
-                              color: Color.fromRGBO(70, 75, 70, 1),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: .center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ListenableBuilder(
+                listenable: stepController,
+                builder: (BuildContext context, Widget? child) {
+                  return Column(
+                    children: [
+                      CircularPercentIndicator(
+                        radius: 150.0,
+                        lineWidth: 15.0,
+                        percent: getPercent(),
+                        center: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text('端末起動後の歩数'),
+                            Text(
+                              '${stepController.steps}',
+                              style: TextStyle(
+                                fontSize: 60,
+                                color: Color.fromRGBO(70, 75, 70, 1),
+                              ),
                             ),
-                          ),
-                          Text('/ $stepGoal 歩'),
-                        ],
+                            Text('/ $stepGoal 歩'),
+                          ],
+                        ),
+                        progressColor: Colors.green,
                       ),
-                      progressColor: Colors.green,
-                    ),
-                    statusPart(),
-                  ],
-                );
-              },
-            ),
-          ],
+                      statusPart(),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
